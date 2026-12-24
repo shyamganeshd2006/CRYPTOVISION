@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
-
+from api.market import router as market_router
 app = FastAPI(title="CryptoVision API", version="0.1.0")
 
 app.add_middleware(
@@ -12,7 +12,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
+app.include_router(market_router)
 @app.get("/api/health")
 def health():
     key = settings.coingecko_api_key.get_secret_value()
