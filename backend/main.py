@@ -1,0 +1,22 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from config import settings
+
+app = FastAPI(title="CryptoVision API", version="0.1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_origin],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/api/health")
+def health():
+    key = settings.coingecko_api_key.get_secret_value()
+    return {
+        "status": "ok",
+        "coingecko_key_set": key not in ("", "paste_your_key_here"),
+    }
