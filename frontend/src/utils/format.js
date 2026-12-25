@@ -3,7 +3,7 @@ export function formatMoney(value, currency) {
   return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US', {
     style: 'currency',
     currency,
-    maximumFractionDigits: value < 10 ? 4 : 2,
+    
   }).format(value)
 }
 
