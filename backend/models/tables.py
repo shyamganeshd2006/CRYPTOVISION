@@ -58,3 +58,26 @@ class DataQualityLog(Base):
     coin_id: Mapped[str | None]
     issue_type: Mapped[str]
     details: Mapped[str]
+class User(Base):
+    __tablename__ = "users"
+    user_id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str]
+
+
+class Portfolio(Base):
+    __tablename__ = "portfolio"
+    portfolio_id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int]
+    name: Mapped[str]
+
+
+class PortfolioTransaction(Base):
+    __tablename__ = "portfolio_transactions"
+    transaction_id: Mapped[int] = mapped_column(primary_key=True)
+    portfolio_id: Mapped[int]
+    coin_id: Mapped[str]
+    quantity: Mapped[float]
+    purchase_price: Mapped[float]
+    currency: Mapped[str]
+    fee: Mapped[float]
+    purchase_date: Mapped[date]    

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from api.portfolio import router as portfolio_router
 from config import settings
 from api.market import router as market_router
 app = FastAPI(title="CryptoVision API", version="0.1.0")
@@ -20,3 +20,4 @@ def health():
         "status": "ok",
         "coingecko_key_set": key not in ("", "paste_your_key_here"),
     }
+app.include_router(portfolio_router)
