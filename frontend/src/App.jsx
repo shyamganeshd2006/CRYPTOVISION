@@ -1,22 +1,20 @@
-import { useEffect, useState } from 'react'
-import { api } from './services/api'
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import { EmptyState } from './components/ui'
+import MarketOverview from './pages/MarketOverview'
+
+const soon = (title, phase) => <EmptyState title={title} message={`Coming in Phase ${phase}.`} />
 
 export default function App() {
-  const [status, setStatus] = useState('Checking...')
-
-  useEffect(() => {
-    api.get('/health')
-      .then(({ data }) =>
-        setStatus(`Backend ${data.status}. CoinGecko key: ${data.coingecko_key_set ? 'set' : 'missing'}`))
-      .catch(() => setStatus('Backend not reachable'))
-  }, [])
-
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 grid place-items-center">
-      <div className="rounded-xl border border-slate-800 bg-slate-900 p-8 text-center">
-        <h1 className="text-3xl font-bold text-emerald-400">CryptoVision</h1>
-        <p className="mt-3 text-slate-300">{status}</p>
-      </div>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<MarketOverview />} />
+        <Route path="/portfolio" element={soon('My Portfolio', 7)} />
+        <Route path="/analytics" element={soon('Advanced Analytics', 8)} />
+        <Route path="/intelligence" element={soon('Market Intelligence', 9)} />
+        <Route path="/history" element={soon('Historical Charts', 10)} />
+      </Route>
+    </Routes>
   )
 }
