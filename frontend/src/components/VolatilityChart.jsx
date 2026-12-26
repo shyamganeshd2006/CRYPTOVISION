@@ -5,7 +5,7 @@ import { ErrorState, Skeleton } from './ui'
 
 const COLORS = ['#34d399', '#60a5fa', '#fbbf24', '#f472b6', '#a78bfa', '#22d3ee', '#fb923c', '#e879f9', '#a3e635', '#f87171']
 
-export default function VolatilityChart() {
+export default function VolatilityChart({ days }) {
   const [window, setWindow] = useState(30)
   const [selected, setSelected] = useState(['bitcoin', 'ethereum', 'solana'])
   const { data, error, loading, retry } = useApi(`/analytics/volatility?window=${window}`)
@@ -36,7 +36,7 @@ export default function VolatilityChart() {
         ))}
       </div>
       <ResponsiveContainer width="100%" height={300}>
-        <LineChart data={data.series}>
+        <LineChart data={days ? data.series.slice(-Math.max(days, 30)) : data.series}>
           <XAxis dataKey="date" stroke="#94a3b8" fontSize={12} minTickGap={40} />
           <YAxis stroke="#94a3b8" fontSize={12} unit="%" />
           <Tooltip contentStyle={{ background: '#0f172a', border: '1px solid #334155' }} />

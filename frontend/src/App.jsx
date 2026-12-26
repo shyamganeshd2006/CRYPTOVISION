@@ -5,6 +5,7 @@ import MarketOverview from './pages/MarketOverview'
 import Portfolio from './pages/Portfolio'
 import Analytics from './pages/Analytics'
 import Intelligence from './pages/Intelligence'
+import HistoricalCharts from './pages/HistoricalCharts'
 const soon = (title, phase) => <EmptyState title={title} message={`Coming in Phase ${phase}.`} />
 
 export default function App() {
@@ -15,7 +16,7 @@ export default function App() {
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/analytics" element={<Analytics />} />
         <Route path="/intelligence" element={<Intelligence />} />
-        <Route path="/history" element={soon('Historical Charts', 10)} />
+        <Route path="/history" element={<HistoricalCharts />} />
         
       </Route>
     </Routes>
