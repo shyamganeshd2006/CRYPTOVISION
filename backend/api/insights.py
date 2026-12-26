@@ -1,10 +1,13 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
+from services.insight_service import get_insights, list_quality
 from services.http_client import ApiError
-from services.insight_service import get_insights
+
 
 router = APIRouter(prefix="/api", tags=["insights"])
-
+@router.get("/quality")
+def quality(page: int = Query(1, ge=1), page_size: int = Query(10, ge=1, le=100)):
+    return list_quality(page, page_size)
 
 @router.get("/insights")
 def insights():

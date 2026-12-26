@@ -3,19 +3,15 @@ from sqlalchemy import delete, select
 from analytics.portfolio import convert, daily_values, rate_on, summarise
 from database.connection import SessionLocal
 from models.tables import (Cryptocurrency, HistoricalPrice, Portfolio,
-                           PortfolioTransaction, User)
+                           PortfolioTransaction)
 from services.fx_history import get_usd_inr_series
 from services.http_client import ApiError
 from services.market_service import get_market
 
-LOCAL_EMAIL = "local@cryptovision.dev"  # until login is added
 
-
-def _portfolio_id(session):
-    return session.scalar(
-        select(Portfolio.portfolio_id)
-        .join(User, User.user_id == Portfolio.user_id)
-        .where(User.email == LOCAL_EMAIL, Portfolio.name == "My Portfolio"))
+def _portfolio_id(session, user_id):
+    return session.scalar(select(Portfolio.portfolio_id).where(
+        Portfolio.user_id == user_id, Portfolio.name == "My Portfolio"))
 
 
 def list_coins():
@@ -24,30 +20,31 @@ def list_coins():
         return [{"coin_id": c.coin_id, "name": c.name} for c in coins]
 
 
-def add_transaction(data):
+def add_transaction(data, user_id):
     with SessionLocal.begin() as session:
         if not session.get(Cryptocurrency, data.coin_id):
             raise LookupError("Unknown coin")
-        row = PortfolioTransaction(portfolio_id=_portfolio_id(session), **data.model_dump())
+        row = PortfolioTransaction(portfolio_id=_portfolio_id(session, user_id),
+                                   **data.model_dump())
         session.add(row)
         session.flush()
         return {"transaction_id": row.transaction_id}
 
 
-def delete_transaction(transaction_id):
+def delete_transaction(transaction_id, user_id):
     with SessionLocal.begin() as session:
         result = session.execute(delete(PortfolioTransaction).where(
             PortfolioTransaction.transaction_id == transaction_id,
-            PortfolioTransaction.portfolio_id == _portfolio_id(session)))
+            PortfolioTransaction.portfolio_id == _portfolio_id(session, user_id)))
         return result.rowcount > 0
 
 
-def get_portfolio(currency):
+def get_portfolio(currency, user_id):
     with SessionLocal() as session:
         rows = session.execute(
             select(PortfolioTransaction, Cryptocurrency.name)
             .join(Cryptocurrency, Cryptocurrency.coin_id == PortfolioTransaction.coin_id)
-            .where(PortfolioTransaction.portfolio_id == _portfolio_id(session))
+            .where(PortfolioTransaction.portfolio_id == _portfolio_id(session, user_id))
             .order_by(PortfolioTransaction.purchase_date)).all()
         transactions = [{
             "transaction_id": t.transaction_id, "coin_id": t.coin_id, "name": name,

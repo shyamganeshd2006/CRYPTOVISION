@@ -3,7 +3,7 @@ import { ErrorState, Skeleton } from '../components/ui'
 import { useApi } from '../hooks/useApi'
 import { useSettings } from '../hooks/useSettings'
 import { formatTime } from '../utils/format'
-
+import QualityLog from '../components/QualityLog'
 export default function Intelligence() {
   const { refresh } = useSettings()
   const { data, error, loading, retry } = useApi('/insights', refresh)
@@ -53,7 +53,7 @@ export default function Intelligence() {
           </p>
         ))}
       </div>
-
+        <QualityLog />
       <p className="text-sm text-slate-500">
         These are observations about past data, not predictions or investment advice.
       </p>

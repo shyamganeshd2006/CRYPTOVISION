@@ -29,3 +29,12 @@ def get_insights():
         "insights": build_insights(market.coins, prices, volumes),
         "quality": [{"coin_id": c, "issue_type": t, "count": n} for c, t, n in quality],
     }
+def list_quality(page, page_size):
+    with SessionLocal() as session:
+        total = session.scalar(select(func.count()).select_from(DataQualityLog))
+        rows = session.scalars(
+            select(DataQualityLog).order_by(DataQualityLog.log_id.desc())
+            .offset((page - 1) * page_size).limit(page_size)).all()
+    return {"total": total, "page": page, "page_size": page_size,
+            "items": [{"id": r.log_id, "coin_id": r.coin_id,
+                       "issue_type": r.issue_type, "details": r.details} for r in rows]}

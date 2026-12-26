@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+body { background: #020617; }
+
+h1, h2 {
+  text-shadow: 0 0 8px rgb(52 211 153 / 0.7), 0 0 22px rgb(52 211 153 / 0.4);
+}
+
+main .rounded-xl.border:not(.border-red-900) {
+  border-color: rgb(34 211 238 / 0.35);
+  box-shadow: 0 0 10px rgb(34 211 238 / 0.15), inset 0 0 14px rgb(34 211 238 / 0.05);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+main .rounded-xl.border:not(.border-red-900):hover {
+  border-color: rgb(34 211 238 / 0.8);
+  box-shadow: 0 0 18px rgb(34 211 238 / 0.4);
+}
+
+nav a[aria-current="page"] { box-shadow: 0 0 14px rgb(52 211 153 / 0.5); }
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 10px rgb(34 211 238 / 0.6);
+}
+
+button:not(:disabled):hover { filter: brightness(1.25) drop-shadow(0 0 6px rgb(52 211 153 / 0.6)); }
+
+.recharts-line-curve { filter: drop-shadow(0 0 3px rgb(34 211 238 / 0.7)); }

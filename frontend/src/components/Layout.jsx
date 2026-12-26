@@ -1,5 +1,8 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Suspense } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useSettings } from '../hooks/useSettings'
+import ErrorBoundary from './ErrorBoundary'
+import { Skeleton } from './ui'
 
 const LINKS = [
   ['/', 'Market Overview'],
@@ -12,6 +15,7 @@ const SELECT = 'rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text
 
 export default function Layout() {
   const { currency, setCurrency, refresh, setRefresh } = useSettings()
+  const { pathname } = useLocation()
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 md:flex">
@@ -43,7 +47,11 @@ export default function Layout() {
           </select>
         </header>
         <main className="p-6">
-          <Outlet />
+          <ErrorBoundary key={pathname}>
+            <Suspense fallback={<Skeleton className="h-96" />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
     </div>
